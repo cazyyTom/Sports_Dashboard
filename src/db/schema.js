@@ -16,7 +16,7 @@ export const matches = pgTable('matches', {
   sport: text('sport').notNull(),
   homeTeam: text('home_team').notNull(),
   awayTeam: text('away_team').notNull(),
-  status: matchStatus('status').notNull().default('scheduled'),
+  status: matchStatusEnum('status').notNull().default('scheduled'),
   startTime: timestamp('start_time', { withTimezone: true }).notNull(),
   endTime: timestamp('end_time', { withTimezone: true }),
   homeScore: integer('home_score').notNull().default(0),
@@ -42,7 +42,7 @@ export const commentary = pgTable('commentary', {
 });
 
 export const schema = {
-  matchStatus,
+  matchStatusEnum,
   matches,
   commentary,
 };
